@@ -1,0 +1,17 @@
+services:
+  ezviz-lock-bridge:
+    build: .
+    image: ezviz-lock-bridge:latest
+    container_name: ezviz-lock-bridge
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      HA_URL: "http://127.0.0.1:8123"
+      HA_TOKEN: "${HA_TOKEN:?请在 .env 填 HA 长期令牌}"
+      HOME_ENTITY: "scene.hui_jia_mo_shi"
+      AWAY_ENTITY: "scene.chi_jia_mo_shi"
+      LOCK_SERIAL_WHITELIST: "${LOCK_SERIAL_WHITELIST:-}"
+      EZVIZ_WEBHOOK_SECRET: "${EZVIZ_WEBHOOK_SECRET:-}"
+      CLOUDFLARE_TUNNEL_TOKEN: "${CLOUDFLARE_TUNNEL_TOKEN:-}"
+      CLOUDFLARE_QUICK_TUNNEL: "${CLOUDFLARE_QUICK_TUNNEL:-true}"
+      PORT: "8125"

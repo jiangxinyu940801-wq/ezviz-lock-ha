@@ -1,0 +1,10 @@
+{
+  "domain": "ezviz_lock_bridge",
+  "name": "Ezviz Lock Bridge",
+  "version": "1.0.0",
+  "documentation": "https://github.com/jiangxinyu940801-wq/ezviz-lock-ha",
+  "requirements": [],
+  "codeowners": [],
+  "config_flow": true,
+  "iot_class": "cloud_push"
+}

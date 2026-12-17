@@ -1,0 +1,36 @@
+name: Ezviz Lock Bridge
+version: "1.0.0"
+slug: ezviz_lock_bridge
+description: 萤石智能锁开锁/布防 -> HA 回家/离家场景，跑在 HA 上不依赖电脑常开
+url: https://github.com/jiangxinyu940801-wq/ezviz-lock-ha
+arch: [amd64, aarch64, armv7]
+startup: application
+boot: auto
+init: false
+homeassistant_api: true
+ports:
+  8125/tcp: 8125
+ports_description:
+  8125/tcp: 萤石 Webhook 接收端口（回调路径 /ezviz/webhook）
+options:
+  home_entity: scene.hui_jia_mo_shi
+  away_entity: scene.chi_jia_mo_shi
+  lock_serial_whitelist: []
+  ezviz_webhook_secret: ""
+  ezviz_app_key: ""
+  ezviz_app_secret: ""
+  ha_url: ""
+  ha_token: ""
+  cloudflare_tunnel_token: ""
+  cloudflare_quick_tunnel: false
+schema:
+  home_entity: str
+  away_entity: str
+  lock_serial_whitelist: [str]
+  ezviz_webhook_secret: password?
+  ezviz_app_key: str?
+  ezviz_app_secret: password?
+  ha_url: str?
+  ha_token: password?
+  cloudflare_tunnel_token: password?
+  cloudflare_quick_tunnel: bool
